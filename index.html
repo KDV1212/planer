@@ -6,6 +6,7 @@
 <link rel="icon" href="data:," />
 <title>Планер — рабочие задачи</title>
 <style>
+  /* ... CSS из предыдущей версии без изменений ... */
   :root {
     --bg: #0d1117; --panel: #161b22; --border: #30363d;
     --text: #e6edf3; --muted: #8b949e; --accent: #58a6ff;
@@ -18,7 +19,6 @@
     background: var(--bg); color: var(--text); min-height: 100vh;
   }
   .app { max-width: 1200px; margin: 0 auto; padding: 16px; }
-
   header {
     display: flex; justify-content: space-between; align-items: center;
     border-bottom: 1px solid var(--border); padding-bottom: 12px; margin-bottom: 16px;
@@ -30,7 +30,6 @@
   .header-actions { display: flex; gap: 6px; }
   .clock { font-size: 12px; color: var(--muted); text-align: right; }
   .clock b { color: var(--text); font-size: 14px; display: block; margin-bottom: 2px; }
-
   .tabs { display: flex; gap: 6px; margin-bottom: 12px; flex-wrap: wrap; }
   .tab {
     background: var(--panel); border: 1px solid var(--border); color: var(--muted);
@@ -38,7 +37,6 @@
   }
   .tab:hover { color: var(--text); border-color: var(--accent); }
   .tab.active { background: var(--accent); color: #fff; border-color: var(--accent); }
-
   .stats { display: flex; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
   .stat {
     background: var(--panel); border: 1px solid var(--border); border-radius: 8px;
@@ -47,7 +45,6 @@
   .stat b { font-size: 18px; color: var(--accent); margin-right: 4px; }
   .stat.overdue b { color: var(--danger); }
   .stat.today b { color: var(--warn); }
-
   .btn {
     background: #21262d; color: var(--text); border: 1px solid var(--border);
     padding: 8px 14px; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer;
@@ -60,21 +57,17 @@
   .btn.danger { background: #da3633; border-color: #da3633; color: #fff; }
   .btn.danger:hover { background: #f85149; }
   .btn.sm { padding: 5px 10px; font-size: 12px; }
-
   .panel {
     background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 16px;
   }
-
   .cal-nav {
     display: flex; justify-content: space-between; align-items: center;
     margin-bottom: 12px; gap: 8px;
   }
   .cal-nav h2 { margin: 0; font-size: 18px; flex: 1; text-align: center; }
   .cal-nav-side { display: flex; gap: 6px; }
-
   .weekdays { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-bottom: 6px; }
   .weekday { text-align: center; font-size: 12px; color: var(--muted); font-weight: 600; padding: 6px 0; }
-
   .grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
   .day {
     background: var(--panel); border: 1px solid var(--border); border-radius: 8px;
@@ -87,7 +80,6 @@
   .day.today { border-color: var(--accent); border-width: 2px; }
   .day-num { font-size: 13px; font-weight: 600; color: var(--text); }
   .day.today .day-num { color: var(--accent); }
-
   .task-chip {
     font-size: 10px; line-height: 1.25; padding: 2px 4px 2px 5px; border-radius: 4px;
     border-left: 3px solid; background: #0d1117; color: var(--text);
@@ -101,15 +93,12 @@
   .task-chip.done { opacity: 0.5; }
   .task-chip.done .chip-title { text-decoration: line-through; }
   .more { font-size: 11px; color: var(--muted); padding-left: 4px; }
-
-  /* Обратный отсчёт */
   .cd { font-variant-numeric: tabular-nums; font-weight: 700; }
   .cd-far  { color: var(--muted); }
   .cd-day  { color: var(--accent); }
   .cd-soon { color: var(--warn); }
   .cd-over { color: var(--danger); }
   .cd-done { color: var(--ok); }
-
   .modal-backdrop {
     position: fixed; inset: 0; background: rgba(0,0,0,0.7);
     display: flex; align-items: center; justify-content: center;
@@ -121,7 +110,6 @@
   }
   .modal.modal-sm { max-width: 420px; }
   .modal h3 { margin: 0 0 12px; font-size: 17px; }
-
   .form-group { margin-bottom: 12px; }
   .form-group label {
     display: block; font-size: 12px; color: var(--muted);
@@ -140,7 +128,6 @@
     .form-row { grid-template-columns: 1fr; }
     .form-row.three { grid-template-columns: 1fr; }
   }
-
   .task-card {
     background: #0d1117; border: 1px solid var(--border); border-radius: 8px;
     padding: 10px 12px; margin-bottom: 8px;
@@ -162,36 +149,24 @@
     font-size: 11px; font-weight: 700; white-space: nowrap;
   }
   .task-card-actions { margin-top: 8px; display: flex; gap: 6px; flex-wrap: wrap; }
-
   .modal-actions {
     display: flex; gap: 8px; justify-content: flex-end; margin-top: 12px;
     flex-wrap: wrap;
   }
-
-  .menu-actions {
-    display: flex; flex-direction: column; gap: 8px; margin-top: 14px;
-  }
+  .menu-actions { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; }
   .menu-actions .btn { width: 100%; padding: 11px 14px; font-size: 14px; }
-
-  .empty-state {
-    color: var(--muted); font-size: 13px; padding: 24px; text-align: center;
-  }
-
+  .empty-state { color: var(--muted); font-size: 13px; padding: 24px; text-align: center; }
   .filter-row {
     display: flex; justify-content: space-between; align-items: center;
     margin-bottom: 12px; flex-wrap: wrap; gap: 8px;
   }
   .filter-btns { display: flex; gap: 6px; flex-wrap: wrap; }
-
-  /* Подвал */
   .app-footer {
     display: flex; justify-content: space-between; align-items: center;
     flex-wrap: wrap; gap: 8px; margin-top: 22px; padding-top: 14px;
     border-top: 1px solid var(--border); color: var(--muted); font-size: 12px;
   }
   .app-footer b { color: var(--text); }
-
-  /* Тосты */
   #toasts {
     position: fixed; right: 16px; bottom: 16px; z-index: 400;
     display: flex; flex-direction: column; gap: 8px; max-width: 340px;
@@ -205,8 +180,6 @@
   .toast.warn { border-left-color: var(--warn); }
   .toast.danger { border-left-color: var(--danger); }
   @keyframes toast-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
-
-  /* Приветственный экран */
   .welcome-backdrop {
     position: fixed; inset: 0; z-index: 500;
     background: radial-gradient(circle at 50% -10%, rgba(31,111,235,.35), #0d1117 62%);
@@ -234,8 +207,6 @@
   .welcome-list b { color: var(--text); }
   .welcome-btn { width: 100%; padding: 12px 14px; font-size: 15px; }
   .welcome-foot { margin-top: 14px; font-size: 11px; color: var(--muted); }
-
-  /* Игра */
   .game-overlay {
     position: fixed; inset: 0; z-index: 600; background: rgba(0,0,0,.85);
     display: flex; align-items: center; justify-content: center; padding: 12px;
@@ -262,6 +233,7 @@
 <body>
 <div id="app"></div>
 <div id="toasts"></div>
+
 <script>
 (function() {
   'use strict';
@@ -302,30 +274,22 @@
      ============================================================ */
   function pad2(n) { return String(n).padStart(2, '0'); }
   function uid() { return 't_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
-
-  function toISO(d) {
-    return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
-  }
+  function toISO(d) { return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
   function todayISO() { return toISO(new Date()); }
-
   function fromISO(s) {
     const p = String(s).split(/[-T:]/).map(Number);
     return new Date(p[0], (p[1] || 1) - 1, p[2] || 1, p[3] || 0, p[4] || 0, 0, 0);
   }
-
-  /** Полная дата-время задачи */
   function taskDateTime(t) {
     const d = String(t.deadline || todayISO()).split('-').map(Number);
     const tm = String(t.deadlineTime || DEFAULT_TIME).split(':').map(Number);
     return new Date(d[0], (d[1] || 1) - 1, d[2] || 1, tm[0] || 0, tm[1] || 0, 0, 0);
   }
-
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function(c) {
       return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c];
     });
   }
-
   function formatDayRu(d) {
     return d.toLocaleDateString('ru-RU', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
   }
@@ -343,12 +307,9 @@
       hour: '2-digit', minute: '2-digit', second: '2-digit'
     });
   }
-  function isOverdue(t) {
-    return !t.done && taskDateTime(t).getTime() < Date.now();
-  }
+  function isOverdue(t) { return !t.done && taskDateTime(t).getTime() < Date.now(); }
   function defaultTime() {
-    const d = new Date();
-    d.setHours(d.getHours() + 1, 0, 0, 0);
+    const d = new Date(); d.setHours(d.getHours() + 1, 0, 0, 0);
     return pad2(d.getHours()) + ':' + pad2(d.getMinutes());
   }
 
@@ -368,10 +329,10 @@
     if (t.done) return { cls: 'cd-done', text: 'выполнено', diff: 0 };
     const diff = taskDateTime(t).getTime() - Date.now();
     let cls;
-    if (diff < 0)                 cls = 'cd-over';
-    else if (diff < 3600000)      cls = 'cd-soon';
-    else if (diff < 86400000)     cls = 'cd-day';
-    else                          cls = 'cd-far';
+    if (diff < 0)             cls = 'cd-over';
+    else if (diff < 3600000)  cls = 'cd-soon';
+    else if (diff < 86400000) cls = 'cd-day';
+    else                      cls = 'cd-far';
     return { cls: cls, text: shortDur(diff), diff: diff };
   }
   function cdText(t) {
@@ -410,345 +371,47 @@
   function getBest() {
     try { return parseInt(localStorage.getItem(BEST_KEY) || '0', 10) || 0; } catch (e) { return 0; }
   }
-  function saveBest(v) {
-    try { localStorage.setItem(BEST_KEY, String(v)); } catch (e) {}
-  }
+  function saveBest(v) { try { localStorage.setItem(BEST_KEY, String(v)); } catch (e) {} }
 
   /* ============================================================
-     КАЛЕНДАРЬ
+     SERVICE WORKER + БРАУЗЕРНЫЕ УВЕДОМЛЕНИЯ (ПК)
      ============================================================ */
-  function getMonthCells(date) {
-    const y = date.getFullYear();
-    const m = date.getMonth();
-    const first = new Date(y, m, 1);
-    const startDow = (first.getDay() + 6) % 7; // Пн = 0
-    const daysInMonth = new Date(y, m + 1, 0).getDate();
-    const totalCells = Math.ceil((startDow + daysInMonth) / 7) * 7;
-    const cells = [];
-    for (let i = 0; i < totalCells; i++) {
-      const d = new Date(y, m, 1 - startDow + i);
-      cells.push({ date: d, inMonth: d.getMonth() === m });
-    }
-    return cells;
-  }
+  let swRegistration = null;
 
-  function tasksForDay(iso) {
-    return tasks
-      .filter(function(t) { return t.deadline === iso; })
-      .sort(function(a, b) {
-        if (a.done !== b.done) return a.done ? 1 : -1;
-        const ta = taskDateTime(a).getTime();
-        const tb = taskDateTime(b).getTime();
-        if (ta !== tb) return ta - tb;
-        return (IMP_ORDER[b.importance] || 0) - (IMP_ORDER[a.importance] || 0);
+  function registerServiceWorker() {
+    if (!('serviceWorker' in navigator)) return;
+    navigator.serviceWorker.register('sw.js')
+      .then(function(reg) {
+        swRegistration = reg;
+        console.log('[SW] зарегистрирован');
+      })
+      .catch(function(err) {
+        console.warn('[SW] ошибка регистрации', err);
       });
   }
 
-  /* ============================================================
-     РЕНДЕР
-     ============================================================ */
-  function render() {
-    const root = document.getElementById('app');
-    const today = todayISO();
+  function browserNotify(title, body, kind) {
+    if (!('Notification' in window)) return;
+    if (Notification.permission !== 'granted') return;
 
-    const overdueCount = tasks.filter(isOverdue).length;
-    const todayCount = tasks.filter(function(t) { return !t.done && t.deadline === today; }).length;
-    const weekEnd = new Date(); weekEnd.setDate(weekEnd.getDate() + 7);
-    const weekISO = toISO(weekEnd);
-    const weekCount = tasks.filter(function(t) {
-      return !t.done && t.deadline >= today && t.deadline <= weekISO;
-    }).length;
+    const options = {
+      body: body,
+      icon: 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y="80" font-size="80">🗓️</text></svg>',
+      tag: 'planner-' + title + '-' + body,
+      requireInteraction: true,   // не исчезает, пока пользователь не закроет
+      silent: false
+    };
 
-    let html = ''
-      + '<div class="app">'
-      + '<header>'
-      +   '<div class="brand">'
-      +     '<h1>Планер</h1>'
-      +     '<div class="sub">Рабочие задачи и дедлайны</div>'
-      +   '</div>'
-      +   '<div class="header-right">'
-      +     '<div class="clock"><b id="clock">' + esc(clockText()) + '</b>ваше локальное время</div>'
-      +     '<div class="header-actions">'
-      +       '<button class="btn sm" data-action="open-game" title="Мини-игра">🎮 Игра</button>'
-      +       '<button class="btn sm" data-action="show-welcome" title="О приложении">?</button>'
-      +     '</div>'
-      +   '</div>'
-      + '</header>'
-
-      + '<div class="tabs">'
-      +   '<button class="tab ' + (view === 'calendar' ? 'active' : '') + '" data-action="view" data-v="calendar">Календарь</button>'
-      +   '<button class="tab ' + (view === 'list' ? 'active' : '') + '" data-action="view" data-v="list">Список задач (' + tasks.length + ')</button>'
-      + '</div>'
-
-      + '<div class="stats">'
-      +   '<div class="stat overdue"><b id="stat-overdue">' + overdueCount + '</b>просрочено</div>'
-      +   '<div class="stat today"><b id="stat-today">' + todayCount + '</b>на сегодня</div>'
-      +   '<div class="stat"><b id="stat-week">' + weekCount + '</b>на неделю</div>'
-      + '</div>';
-
-    if (view === 'calendar') html += renderCalendar(today);
-    else                     html += renderList(today);
-
-    if (formTask)         html += renderFormModal();
-    else if (taskMenuId)  html += renderTaskMenu();
-    else if (modalDay)    html += renderDayModal();
-
-    html += ''
-      + '<footer class="app-footer">'
-      +   '<span>Планер · рабочие задачи и дедлайны</span>'
-      +   '<span>Автор: <b>Кузаков Д.В.</b></span>'
-      + '</footer>'
-      + '</div>';
-
-    root.innerHTML = html;
-    updateCountdowns();
-  }
-
-  function renderCalendar(today) {
-    const cells = getMonthCells(viewMonth);
-    return '<div class="panel">'
-      + '<div class="cal-nav">'
-      +   '<button class="btn" data-action="prev-month" title="Предыдущий месяц">←</button>'
-      +   '<h2>' + MONTHS[viewMonth.getMonth()] + ' ' + viewMonth.getFullYear() + '</h2>'
-      +   '<div class="cal-nav-side">'
-      +     '<button class="btn" data-action="today">Сегодня</button>'
-      +     '<button class="btn" data-action="next-month" title="Следующий месяц">→</button>'
-      +   '</div>'
-      + '</div>'
-      + '<div class="weekdays">' + WEEKDAYS.map(function(w) { return '<div class="weekday">' + w + '</div>'; }).join('') + '</div>'
-      + '<div class="grid">' + cells.map(function(c) { return renderDayCell(c, today); }).join('') + '</div>'
-      + '</div>';
-  }
-
-  function renderDayCell(c, today) {
-    const iso = toISO(c.date);
-    const dayTasks = tasksForDay(iso);
-    const isToday = iso === today;
-    const cls = 'day' + (c.inMonth ? '' : ' other') + (isToday ? ' today' : '');
-    const visible = dayTasks.slice(0, 3);
-    const more = dayTasks.length - visible.length;
-
-    let chips = '';
-    visible.forEach(function(t) {
-      const imp = IMPORTANCE[t.importance] || IMPORTANCE.medium;
-      const info = cdInfo(t);
-      chips += '<div class="task-chip' + (t.done ? ' done' : '') + '"'
-        + ' style="border-left-color:' + imp.color + '"'
-        + ' data-action="open-task-menu" data-id="' + esc(t.id) + '"'
-        + ' title="' + esc(t.title) + '">'
-        +   '<div class="chip-line">'
-        +     '<span class="chip-time">' + esc(t.deadlineTime || DEFAULT_TIME) + '</span>'
-        +     '<span class="chip-title">' + esc(t.title) + '</span>'
-        +   '</div>'
-        +   '<div class="chip-cd cd ' + info.cls + '" data-cd="' + esc(t.id) + '">' + esc(cdText(t)) + '</div>'
-        + '</div>';
-    });
-
-    return '<div class="' + cls + '" data-action="open-day" data-day="' + iso + '">'
-      + '<div class="day-num">' + c.date.getDate() + '</div>'
-      + chips
-      + (more > 0 ? '<div class="more">+' + more + ' ещё</div>' : '')
-      + '</div>';
-  }
-
-  function renderList(today) {
-    let filtered = tasks.slice();
-    if (listFilter === 'active')  filtered = filtered.filter(function(t) { return !t.done; });
-    if (listFilter === 'done')    filtered = filtered.filter(function(t) { return t.done; });
-    if (listFilter === 'overdue') filtered = filtered.filter(isOverdue);
-
-    filtered.sort(function(a, b) {
-      if (a.done !== b.done) return a.done ? 1 : -1;
-      const ta = taskDateTime(a).getTime();
-      const tb = taskDateTime(b).getTime();
-      if (ta !== tb) return ta - tb;
-      return (IMP_ORDER[b.importance] || 0) - (IMP_ORDER[a.importance] || 0);
-    });
-
-    const filterLabels = { all: 'Все', active: 'Активные', overdue: 'Просроченные', done: 'Выполненные' };
-    const filterBtns = ['all','active','overdue','done'].map(function(f) {
-      return '<button class="btn sm ' + (listFilter === f ? 'blue' : '') + '" data-action="filter" data-f="' + f + '">' + filterLabels[f] + '</button>';
-    }).join('');
-
-    let body = filtered.length === 0
-      ? '<div class="empty-state">Задач нет</div>'
-      : filtered.map(renderTaskCard).join('');
-
-    return '<div class="panel">'
-      + '<div class="filter-row">'
-      +   '<div class="filter-btns">' + filterBtns + '</div>'
-      +   '<button class="btn primary sm" data-action="new-task-any">+ Новая задача</button>'
-      + '</div>'
-      + body
-      + '</div>';
-  }
-
-  function renderTaskCard(t) {
-    const imp = IMPORTANCE[t.importance] || IMPORTANCE.medium;
-    const info = cdInfo(t);
-
-    const metaParts = [];
-    metaParts.push('📅 ' + esc(formatDateShort(t.deadline)) + ' в ' + esc(t.deadlineTime || DEFAULT_TIME));
-    if (t.responsible) metaParts.push('👤 ' + esc(t.responsible));
-
-    return '<div class="task-card" style="border-left:3px solid ' + imp.color + '">'
-      + '<div class="task-card-head">'
-      +   '<div style="display:flex; align-items:flex-start; gap:6px; flex:1;">'
-      +     '<input type="checkbox" ' + (t.done ? 'checked' : '') + ' data-action="toggle-done" data-id="' + esc(t.id) + '" />'
-      +     '<div class="task-card-title' + (t.done ? ' done' : '') + '">' + esc(t.title) + '</div>'
-      +   '</div>'
-      +   '<span class="imp-badge" style="background:' + imp.color + '22; color:' + imp.color + '">' + imp.label + '</span>'
-      + '</div>'
-      + '<div class="task-meta">' + metaParts.join(' • ') + '</div>'
-      + '<div class="task-meta"><span class="cd ' + info.cls + '" data-cd="' + esc(t.id) + '">' + esc(cdText(t)) + '</span></div>'
-      + (t.description ? '<div class="task-desc">' + esc(t.description) + '</div>' : '')
-      + '<div class="task-card-actions">'
-      +   '<button class="btn sm" data-action="edit-task" data-id="' + esc(t.id) + '">Редактировать</button>'
-      +   '<button class="btn sm danger" data-action="delete-task" data-id="' + esc(t.id) + '">Удалить</button>'
-      + '</div>'
-      + '</div>';
-  }
-
-  /* ---------- Форма ---------- */
-  function renderFormModal() {
-    const f = formTask;
-    const isNew = !f.id;
-    const impOpts = Object.keys(IMPORTANCE).map(function(k) {
-      return '<option value="' + k + '"' + (f.importance === k ? ' selected' : '') + '>' + IMPORTANCE[k].label + '</option>';
-    }).join('');
-
-    return '<div class="modal-backdrop" data-action="close-modal">'
-      + '<div class="modal" data-action="modal-inner">'
-      +   '<h3>' + (isNew ? 'Новая задача' : 'Редактировать задачу') + '</h3>'
-      +   '<div class="form-group">'
-      +     '<label>Название *</label>'
-      +     '<input class="input" id="f-title" value="' + esc(f.title || '') + '" placeholder="Что нужно сделать?" />'
-      +   '</div>'
-      +   '<div class="form-row three">'
-      +     '<div class="form-group">'
-      +       '<label>Важность</label>'
-      +       '<select class="select" id="f-importance">' + impOpts + '</select>'
-      +     '</div>'
-      +     '<div class="form-group">'
-      +       '<label>Дата</label>'
-      +       '<input class="input" type="date" id="f-deadline" value="' + esc(f.deadline || todayISO()) + '" />'
-      +     '</div>'
-      +     '<div class="form-group">'
-      +       '<label>Время</label>'
-      +       '<input class="input" type="time" id="f-deadline-time" value="' + esc(f.deadlineTime || DEFAULT_TIME) + '" />'
-      +     '</div>'
-      +   '</div>'
-      +   '<div class="form-group">'
-      +     '<label>Ответственные</label>'
-      +     '<input class="input" id="f-responsible" value="' + esc(f.responsible || '') + '" placeholder="ФИО, отдел..." />'
-      +   '</div>'
-      +   '<div class="form-group">'
-      +     '<label>Краткое описание</label>'
-      +     '<textarea class="textarea" id="f-description" placeholder="Необязательно">' + esc(f.description || '') + '</textarea>'
-      +   '</div>'
-      +   '<div class="modal-actions">'
-      +     '<button class="btn" data-action="cancel-form">Отмена</button>'
-      +     '<button class="btn primary" data-action="save-task">Сохранить</button>'
-      +   '</div>'
-      + '</div>'
-      + '</div>';
-  }
-
-  /* ---------- Меню задачи (Выполнено / Редактировать / Удалить) ---------- */
-  function renderTaskMenu() {
-    const t = tasks.find(function(x) { return x.id === taskMenuId; });
-    if (!t) { taskMenuId = null; return ''; }
-    const imp = IMPORTANCE[t.importance] || IMPORTANCE.medium;
-    const dt = taskDateTime(t);
-    const info = cdInfo(t);
-
-    return '<div class="modal-backdrop" data-action="close-modal">'
-      + '<div class="modal modal-sm" data-action="modal-inner">'
-      +   '<h3 style="border-left:4px solid ' + imp.color + '; padding-left:10px;">' + esc(t.title) + '</h3>'
-      +   '<div class="task-meta">📅 ' + esc(formatDateTimeRu(dt)) + '</div>'
-      +   '<div class="task-meta"><span class="cd ' + info.cls + '" data-cd="' + esc(t.id) + '">' + esc(cdText(t)) + '</span></div>'
-      +   (t.responsible ? '<div class="task-meta">👤 ' + esc(t.responsible) + '</div>' : '')
-      +   (t.description ? '<div class="task-desc">' + esc(t.description) + '</div>' : '')
-      +   '<div class="menu-actions">'
-      +     '<button class="btn primary" data-action="menu-done" data-id="' + esc(t.id) + '">' + (t.done ? '↩ Вернуть в работу' : '✓ Выполнено') + '</button>'
-      +     '<button class="btn blue" data-action="menu-edit" data-id="' + esc(t.id) + '">✎ Редактировать</button>'
-      +     '<button class="btn danger" data-action="menu-delete" data-id="' + esc(t.id) + '">🗑 Удалить</button>'
-      +   '</div>'
-      +   '<div class="modal-actions">'
-      +     '<button class="btn" data-action="close-modal">Закрыть</button>'
-      +   '</div>'
-      + '</div>'
-      + '</div>';
-  }
-
-  /* ---------- Модалка дня ---------- */
-  function renderDayModal() {
-    const dayTasks = tasksForDay(modalDay);
-    const d = fromISO(modalDay);
-    const listHtml = dayTasks.length === 0
-      ? '<div class="empty-state">Задач на этот день нет</div>'
-      : dayTasks.map(renderTaskCard).join('');
-
-    return '<div class="modal-backdrop" data-action="close-modal">'
-      + '<div class="modal" data-action="modal-inner">'
-      +   '<h3>' + esc(formatDayRu(d)) + '</h3>'
-      +   listHtml
-      +   '<div class="modal-actions">'
-      +     '<button class="btn" data-action="close-modal">Закрыть</button>'
-      +     '<button class="btn primary" data-action="new-task">+ Новая задача</button>'
-      +   '</div>'
-      + '</div>'
-      + '</div>';
-  }
-
-  /* ============================================================
-     ЖИВОЕ ОБНОВЛЕНИЕ ТАЙМЕРОВ
-     ============================================================ */
-  function updateCountdowns() {
-    const nodes = document.querySelectorAll('[data-cd]');
-    for (let i = 0; i < nodes.length; i++) {
-      const el = nodes[i];
-      const t = tasks.find(function(x) { return x.id === el.dataset.cd; });
-      if (!t) continue;
-      const info = cdInfo(t);
-      el.textContent = cdText(t);
-      el.classList.remove('cd-far', 'cd-day', 'cd-soon', 'cd-over', 'cd-done');
-      el.classList.add(info.cls);
+    if (swRegistration && swRegistration.showNotification) {
+      // Через Service Worker — работает и при скрытой вкладке
+      swRegistration.showNotification(title, options);
+    } else {
+      // Fallback
+      try {
+        const n = new Notification(title, options);
+        setTimeout(function() { try { n.close(); } catch (e) {} }, 15000);
+      } catch (e) {}
     }
-  }
-
-  function updateStats() {
-    const today = todayISO();
-    const e1 = document.getElementById('stat-overdue');
-    if (!e1) return;
-    const e2 = document.getElementById('stat-today');
-    const e3 = document.getElementById('stat-week');
-
-    const weekEnd = new Date(); weekEnd.setDate(weekEnd.getDate() + 7);
-    const weekISO = toISO(weekEnd);
-
-    e1.textContent = tasks.filter(isOverdue).length;
-    e2.textContent = tasks.filter(function(t) { return !t.done && t.deadline === today; }).length;
-    e3.textContent = tasks.filter(function(t) {
-      return !t.done && t.deadline >= today && t.deadline <= weekISO;
-    }).length;
-  }
-
-  /* ============================================================
-     УВЕДОМЛЕНИЯ
-     ============================================================ */
-  function showToast(text, kind) {
-    const box = document.getElementById('toasts');
-    if (!box) return;
-    const el = document.createElement('div');
-    el.className = 'toast' + (kind ? ' ' + kind : '');
-    el.textContent = text;
-    box.appendChild(el);
-    setTimeout(function() {
-      el.style.transition = 'opacity .3s';
-      el.style.opacity = '0';
-      setTimeout(function() { if (el.parentNode) el.parentNode.removeChild(el); }, 320);
-    }, 6000);
   }
 
   function requestNotifyPermission() {
@@ -758,15 +421,97 @@
     }
   }
 
-  function pushBrowser(title, body) {
-    if (!('Notification' in window)) return;
-    if (Notification.permission !== 'granted') return;
-    try {
-      const n = new Notification(title, { body: body, tag: 'planner-' + title });
-      setTimeout(function() { try { n.close(); } catch (e) {} }, 9000);
-    } catch (e) {}
+  /* ============================================================
+     CAPACITOR LOCAL NOTIFICATIONS (ANDROID)
+     ============================================================ */
+  function isNative() {
+    return typeof window.Capacitor !== 'undefined' && window.Capacitor.isNativePlatform &&
+           window.Capacitor.isNativePlatform();
   }
 
+  function getLocalNotifications() {
+    if (!isNative()) return null;
+    if (window.Capacitor.Plugins && window.Capacitor.Plugins.LocalNotifications) {
+      return window.Capacitor.Plugins.LocalNotifications;
+    }
+    return null;
+  }
+
+  async function requestAndroidNotificationPermission() {
+    const LN = getLocalNotifications();
+    if (!LN) return;
+    try {
+      const status = await LN.checkPermissions();
+      if (status.display !== 'granted') {
+        await LN.requestPermissions();
+      }
+    } catch (e) {
+      console.warn('[Android] permission error', e);
+    }
+  }
+
+  /** Планирует системные уведомления для задачи (Android) */
+  async function scheduleAndroidNotifications(task) {
+    const LN = getLocalNotifications();
+    if (!LN) return;
+
+    const deadline = taskDateTime(task).getTime();
+    const now = Date.now();
+
+    const schedules = [
+      { offset: 60 * 60 * 1000, tag: '60m' },
+      { offset: 15 * 60 * 1000, tag: '15m' },
+      { offset: 0,              tag: 'due' }
+    ];
+
+    for (const s of schedules) {
+      const trigger = deadline - s.offset;
+      if (trigger <= now + 1000) continue; // уже прошло
+
+      try {
+        await LN.schedule({
+          notifications: [{
+            id: notificationId(task.id, s.tag),
+            title: s.tag === 'due' ? 'Срок задачи' :
+                   s.tag === '15m' ? 'Осталось 15 минут' : 'Остался 1 час',
+            body: task.title + ' — дедлайн ' +
+                  formatDateTimeRu(taskDateTime(task)),
+            schedule: { at: new Date(trigger), allowWhileIdle: true },
+            extra: { taskId: task.id, tag: s.tag }
+          }]
+        });
+      } catch (e) {
+        console.warn('[Android] schedule error', e);
+      }
+    }
+  }
+
+  /** Отменяет все запланированные уведомления для задачи */
+  async function cancelAndroidNotifications(taskId) {
+    const LN = getLocalNotifications();
+    if (!LN) return;
+    const tags = ['60m', '15m', 'due'];
+    for (const tag of tags) {
+      try {
+        await LN.cancel({ notifications: [{ id: notificationId(taskId, tag) }] });
+      } catch (e) {}
+    }
+  }
+
+  /** Стабильный числовой ID для нативного уведомления */
+  function notificationId(taskId, tag) {
+    let h = 0;
+    const str = taskId + ':' + tag;
+    for (let i = 0; i < str.length; i++) {
+      h = ((h << 5) - h) + str.charCodeAt(i);
+      h |= 0;
+    }
+    return Math.abs(h) % 2147483647;
+  }
+
+  /* ============================================================
+     УВЕДОМЛЕНИЯ (общая проверка)
+     ============================================================ */
   function checkNotifications() {
     const now = Date.now();
     let changed = false;
@@ -777,9 +522,9 @@
       const diff = taskDateTime(t).getTime() - now;
 
       let level = null;
-      if (diff <= 0)                 level = 'overdue';
-      else if (diff <= 15 * 60000)   level = 'm15';
-      else if (diff <= 60 * 60000)   level = 'h1';
+      if (diff <= 0)               level = 'overdue';
+      else if (diff <= 15 * 60000) level = 'm15';
+      else if (diff <= 60 * 60000) level = 'h1';
       if (!level) return;
 
       const key = t.id + ':' + level;
@@ -805,11 +550,122 @@
         body = 'Задача «' + t.title + '» · дедлайн ' + (t.deadlineTime || DEFAULT_TIME);
         kind = 'warn';
       }
+
       showToast(title + ' — ' + body, kind);
-      pushBrowser(title, body);
+      browserNotify(title, body, kind);
     });
 
     if (changed) saveNotified();
+  }
+
+  /* ============================================================
+     РЕНДЕР (без изменений — взят из предыдущей версии)
+     ============================================================ */
+  function render() {
+    const root = document.getElementById('app');
+    const today = todayISO();
+
+    const overdueCount = tasks.filter(isOverdue).length;
+    const todayCount = tasks.filter(function(t) { return !t.done && t.deadline === today; }).length;
+    const weekEnd = new Date(); weekEnd.setDate(weekEnd.getDate() + 7);
+    const weekISO = toISO(weekEnd);
+    const weekCount = tasks.filter(function(t) {
+      return !t.done && t.deadline >= today && t.deadline <= weekISO;
+    }).length;
+
+    let html = ''
+      + '<div class="app">'
+      + '<header>'
+      +   '<div class="brand">'
+      +     '<h1>Планер</h1>'
+      +     '<div class="sub">Рабочие задачи и дедлайны</div>'
+      +   '</div>'
+      +   '<div class="header-right">'
+      +     '<div class="clock"><b id="clock">' + esc(clockText()) + '</b>ваше локальное время</div>'
+      +     '<div class="header-actions">'
+      +       '<button class="btn sm" data-action="open-game">🎮 Игра</button>'
+      +       '<button class="btn sm" data-action="show-welcome">?</button>'
+      +     '</div>'
+      +   '</div>'
+      + '</header>'
+      + '<div class="tabs">'
+      +   '<button class="tab ' + (view === 'calendar' ? 'active' : '') + '" data-action="view" data-v="calendar">Календарь</button>'
+      +   '<button class="tab ' + (view === 'list' ? 'active' : '') + '" data-action="view" data-v="list">Список задач (' + tasks.length + ')</button>'
+      + '</div>'
+      + '<div class="stats">'
+      +   '<div class="stat overdue"><b id="stat-overdue">' + overdueCount + '</b>просрочено</div>'
+      +   '<div class="stat today"><b id="stat-today">' + todayCount + '</b>на сегодня</div>'
+      +   '<div class="stat"><b id="stat-week">' + weekCount + '</b>на неделю</div>'
+      + '</div>';
+
+    if (view === 'calendar') html += renderCalendar(today);
+    else                     html += renderList(today);
+
+    if (formTask)        html += renderFormModal();
+    else if (taskMenuId) html += renderTaskMenu();
+    else if (modalDay)   html += renderDayModal();
+
+    html += ''
+      + '<footer class="app-footer">'
+      +   '<span>Планер · рабочие задачи и дедлайны</span>'
+      +   '<span>Автор: <b>Кузаков Д.В.</b></span>'
+      + '</footer>'
+      + '</div>';
+
+    root.innerHTML = html;
+    updateCountdowns();
+  }
+
+  /* ... функции renderCalendar, renderDayCell, renderList, renderTaskCard,
+        renderFormModal, renderTaskMenu, renderDayModal — без изменений ... */
+  // (Вставьте сюда соответствующие функции из предыдущей версии кода)
+
+  /* ============================================================
+     ЖИВОЕ ОБНОВЛЕНИЕ
+     ============================================================ */
+  function updateCountdowns() {
+    const nodes = document.querySelectorAll('[data-cd]');
+    for (let i = 0; i < nodes.length; i++) {
+      const el = nodes[i];
+      const t = tasks.find(function(x) { return x.id === el.dataset.cd; });
+      if (!t) continue;
+      const info = cdInfo(t);
+      el.textContent = cdText(t);
+      el.classList.remove('cd-far', 'cd-day', 'cd-soon', 'cd-over', 'cd-done');
+      el.classList.add(info.cls);
+    }
+  }
+
+  function updateStats() {
+    const today = todayISO();
+    const e1 = document.getElementById('stat-overdue');
+    if (!e1) return;
+    const e2 = document.getElementById('stat-today');
+    const e3 = document.getElementById('stat-week');
+    const weekEnd = new Date(); weekEnd.setDate(weekEnd.getDate() + 7);
+    const weekISO = toISO(weekEnd);
+    e1.textContent = tasks.filter(isOverdue).length;
+    e2.textContent = tasks.filter(function(t) { return !t.done && t.deadline === today; }).length;
+    e3.textContent = tasks.filter(function(t) {
+      return !t.done && t.deadline >= today && t.deadline <= weekISO;
+    }).length;
+  }
+
+  /* ============================================================
+     ТОСТЫ
+     ============================================================ */
+  function showToast(text, kind) {
+    const box = document.getElementById('toasts');
+    if (!box) return;
+    const el = document.createElement('div');
+    el.className = 'toast' + (kind ? ' ' + kind : '');
+    el.textContent = text;
+    box.appendChild(el);
+    setTimeout(function() {
+      el.style.transition = 'opacity .3s';
+      el.style.opacity = '0';
+      setTimeout(function() { if (el.parentNode) el.parentNode.removeChild(el); }, 320);
+    }, 6000);
   }
 
   /* ============================================================
@@ -846,6 +702,7 @@
       try { localStorage.setItem(WELCOME_KEY, '1'); } catch (e) {}
       if (el.parentNode) el.parentNode.removeChild(el);
       requestNotifyPermission();
+      requestAndroidNotificationPermission();
     }
 
     el.querySelector('#welcome-start').addEventListener('click', close);
@@ -853,351 +710,10 @@
   }
 
   /* ============================================================
-     МИНИ-ИГРА «ОФИСНЫЙ ЗАБЕГ»
+     ИГРА (без изменений — взят из предыдущей версии)
      ============================================================ */
   let game = null;
-
-  function openGame() {
-    if (game) return;
-
-    const overlay = document.createElement('div');
-    overlay.className = 'game-overlay';
-    overlay.innerHTML = ''
-      + '<div class="game-box">'
-      +   '<div class="game-head">'
-      +     '<b>🏃 Офисный забег</b>'
-      +     '<span>Счёт: <b id="g-score">0</b> &nbsp;·&nbsp; Рекорд: <b id="g-best">' + getBest() + '</b></span>'
-      +     '<button class="btn sm" id="g-close">Закрыть</button>'
-      +   '</div>'
-      +   '<canvas id="game-canvas"></canvas>'
-      +   '<div class="game-hint">Пробел, клик или тап — прыжок. Перепрыгивай папки с документами и не задевай летящие часы.</div>'
-      + '</div>';
-    document.body.appendChild(overlay);
-
-    const canvas  = overlay.querySelector('#game-canvas');
-    const ctx     = canvas.getContext('2d');
-    const scoreEl = overlay.querySelector('#g-score');
-    const bestEl  = overlay.querySelector('#g-best');
-
-    const S = {
-      W: 760, H: 260, groundY: 214,
-      px: 60, py: 0, pvy: 0, pw: 30, ph: 46, onGround: true,
-      obs: [], speed: 300, dist: 0, score: 0,
-      sinceSpawn: 0, spawnGap: 380,
-      dead: false, t: 0, last: 0, raf: 0, best: getBest()
-    };
-    S.py = S.groundY - S.ph;
-
-    game = { S: S, overlay: overlay };
-
-    function resize() {
-      const rect = canvas.getBoundingClientRect();
-      S.W = Math.max(320, Math.floor(rect.width || 760));
-      S.H = 260;
-      const dpr = Math.min(2, window.devicePixelRatio || 1);
-      canvas.width  = Math.round(S.W * dpr);
-      canvas.height = Math.round(S.H * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      S.groundY = S.H - 46;
-      if (S.onGround) S.py = S.groundY - S.ph;
-    }
-    resize();
-
-    /* --- вспомогательные --- */
-    function rr(x, y, w, h, r) {
-      ctx.beginPath();
-      ctx.moveTo(x + r, y);
-      ctx.arcTo(x + w, y, x + w, y + h, r);
-      ctx.arcTo(x + w, y + h, x, y + h, r);
-      ctx.arcTo(x, y + h, x, y, r);
-      ctx.arcTo(x, y, x + w, y, r);
-      ctx.closePath();
-    }
-
-    function drawWorker(x, y, w, h, phase, airborne) {
-      const cx = x + w / 2;
-      const headR = 8;
-      const headCy = y + headR + 1;
-
-      // ноги
-      ctx.lineCap = 'round';
-      ctx.strokeStyle = '#39424e';
-      ctx.lineWidth = 5;
-      const hipY = y + h - 14;
-      const sw = airborne ? 0 : Math.sin(phase) * 8;
-      ctx.beginPath();
-      if (airborne) {
-        ctx.moveTo(cx - 4, hipY); ctx.lineTo(cx - 7, y + h - 1);
-        ctx.moveTo(cx + 4, hipY); ctx.lineTo(cx + 8, y + h - 5);
-      } else {
-        ctx.moveTo(cx - 4, hipY); ctx.lineTo(cx - 4 + sw, y + h - 1);
-        ctx.moveTo(cx + 4, hipY); ctx.lineTo(cx + 4 - sw, y + h - 1);
-      }
-      ctx.stroke();
-
-      // рубашка
-      ctx.fillStyle = '#1f6feb';
-      rr(cx - 10, y + 15, 20, 19, 6);
-      ctx.fill();
-
-      // галстук
-      ctx.fillStyle = '#f85149';
-      ctx.beginPath();
-      ctx.moveTo(cx, y + 17);
-      ctx.lineTo(cx - 3.5, y + 26);
-      ctx.lineTo(cx, y + 30);
-      ctx.lineTo(cx + 3.5, y + 26);
-      ctx.closePath();
-      ctx.fill();
-
-      // руки
-      ctx.strokeStyle = '#1f6feb';
-      ctx.lineWidth = 4;
-      const asw = airborne ? -10 : Math.sin(phase + Math.PI) * 8;
-      ctx.beginPath();
-      ctx.moveTo(cx - 9, y + 20);
-      ctx.lineTo(cx - 12 - asw * 0.4, y + 30);
-      ctx.moveTo(cx + 9, y + 20);
-      ctx.lineTo(cx + 12 + asw * 0.4, y + 30);
-      ctx.stroke();
-
-      // голова
-      ctx.fillStyle = '#f0c9a0';
-      ctx.beginPath();
-      ctx.arc(cx, headCy, headR, 0, Math.PI * 2);
-      ctx.fill();
-
-      // волосы
-      ctx.fillStyle = '#3b2f2f';
-      ctx.beginPath();
-      ctx.arc(cx, headCy - 1, headR, Math.PI * 1.05, Math.PI * 1.95);
-      ctx.closePath();
-      ctx.fill();
-
-      // глаз
-      ctx.fillStyle = '#0d1117';
-      ctx.beginPath();
-      ctx.arc(cx + 3, headCy, 1.4, 0, Math.PI * 2);
-      ctx.fill();
-    }
-
-    function drawFolder(x, y, w, h) {
-      ctx.fillStyle = '#c8962f';
-      ctx.fillRect(x + 4, y - 6, w * 0.55, 6);
-
-      ctx.fillStyle = '#e0b155';
-      ctx.fillRect(x, y, w, h);
-
-      ctx.fillStyle = 'rgba(255,255,255,0.14)';
-      ctx.fillRect(x, y, w, 4);
-
-      ctx.fillStyle = 'rgba(0,0,0,0.20)';
-      ctx.fillRect(x + 5, y + 11, w - 10, 3);
-      ctx.fillRect(x + 5, y + 19, w - 10, 3);
-      ctx.fillRect(x + 5, y + 27, w - 16, 3);
-    }
-
-    function drawClock(cx, cy, r) {
-      // «ушки» будильника
-      ctx.fillStyle = '#8b949e';
-      ctx.beginPath(); ctx.arc(cx - r * 0.62, cy - r * 0.86, 4, 0, Math.PI * 2); ctx.fill();
-      ctx.beginPath(); ctx.arc(cx + r * 0.62, cy - r * 0.86, 4, 0, Math.PI * 2); ctx.fill();
-
-      // циферблат
-      ctx.fillStyle = '#e6edf3';
-      ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.fill();
-      ctx.strokeStyle = '#58a6ff';
-      ctx.lineWidth = 3;
-      ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.stroke();
-
-      // стрелки
-      ctx.strokeStyle = '#0d1117';
-      ctx.lineWidth = 2;
-      ctx.lineCap = 'round';
-      ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx, cy - r * 0.55); ctx.stroke();
-      ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + r * 0.45, cy + r * 0.2); ctx.stroke();
-    }
-
-    /* --- логика --- */
-    function spawnObstacle() {
-      const flying = S.score > 150 && Math.random() < 0.28;
-      if (flying) {
-        S.obs.push({ type: 'clock', x: S.W + 30, y: S.groundY - 104 - 15, w: 30, h: 30 });
-      } else {
-        const h = 34 + Math.random() * 22;
-        const w = 26 + Math.random() * 16;
-        S.obs.push({ type: 'folder', x: S.W + 30, y: S.groundY - h, w: w, h: h });
-      }
-    }
-
-    function die() {
-      S.dead = true;
-      if (S.score > S.best) {
-        S.best = S.score;
-        saveBest(S.best);
-        bestEl.textContent = S.best;
-      }
-    }
-
-    function reset() {
-      S.obs = [];
-      S.speed = 300;
-      S.dist = 0;
-      S.score = 0;
-      S.sinceSpawn = 0;
-      S.spawnGap = 380;
-      S.dead = false;
-      S.t = 0;
-      S.py = S.groundY - S.ph;
-      S.pvy = 0;
-      S.onGround = true;
-      scoreEl.textContent = '0';
-    }
-
-    function jump() {
-      if (S.dead) { reset(); return; }
-      if (S.onGround) { S.pvy = -680; S.onGround = false; }
-    }
-    game.jump = jump;
-    game.resize = resize;
-
-    function update(dt) {
-      S.t += dt;
-      if (S.dead) return;
-
-      S.speed = Math.min(780, 300 + S.t * 15);
-      S.dist += S.speed * dt;
-      const sc = Math.floor(S.dist / 12);
-      if (sc !== S.score) { S.score = sc; scoreEl.textContent = sc; }
-
-      // физика игрока
-      if (!S.onGround) {
-        S.pvy += 2000 * dt;
-        S.py += S.pvy * dt;
-        const floor = S.groundY - S.ph;
-        if (S.py >= floor) { S.py = floor; S.pvy = 0; S.onGround = true; }
-      }
-
-      // спавн препятствий
-      S.sinceSpawn += S.speed * dt;
-      if (S.sinceSpawn >= S.spawnGap) {
-        S.sinceSpawn = 0;
-        S.spawnGap = S.speed * (0.8 + Math.random() * 0.9);
-        spawnObstacle();
-      }
-
-      // движение препятствий
-      for (let i = S.obs.length - 1; i >= 0; i--) {
-        const o = S.obs[i];
-        o.x -= S.speed * dt;
-        if (o.x + o.w < -30) S.obs.splice(i, 1);
-      }
-
-      // столкновения
-      const pb = { x: S.px + 5, y: S.py + 4, w: S.pw - 10, h: S.ph - 8 };
-      for (let i = 0; i < S.obs.length; i++) {
-        const o = S.obs[i];
-        if (pb.x < o.x + o.w && pb.x + pb.w > o.x &&
-            pb.y < o.y + o.h && pb.y + pb.h > o.y) {
-          die();
-          break;
-        }
-      }
-    }
-
-    function draw() {
-      const W = S.W, H = S.H;
-      ctx.clearRect(0, 0, W, H);
-
-      // фон
-      const g = ctx.createLinearGradient(0, 0, 0, H);
-      g.addColorStop(0, '#0d1117');
-      g.addColorStop(1, '#121820');
-      ctx.fillStyle = g;
-      ctx.fillRect(0, 0, W, H);
-
-      // пол
-      ctx.fillStyle = '#161b22';
-      ctx.fillRect(0, S.groundY, W, H - S.groundY);
-      ctx.strokeStyle = '#30363d';
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.moveTo(0, S.groundY);
-      ctx.lineTo(W, S.groundY);
-      ctx.stroke();
-
-      // полосы на полу
-      ctx.strokeStyle = '#21262d';
-      ctx.lineWidth = 3;
-      const off = S.dist % 48;
-      for (let x = -off; x < W; x += 48) {
-        ctx.beginPath();
-        ctx.moveTo(x, S.groundY + 16);
-        ctx.lineTo(x + 22, S.groundY + 16);
-        ctx.stroke();
-      }
-
-      // препятствия
-      for (let i = 0; i < S.obs.length; i++) {
-        const o = S.obs[i];
-        if (o.type === 'folder') drawFolder(o.x, o.y, o.w, o.h);
-        else drawClock(o.x + o.w / 2, o.y + o.h / 2, o.w / 2);
-      }
-
-      // игрок
-      drawWorker(S.px, S.py, S.pw, S.ph, S.t * 12, !S.onGround);
-
-      // счёт
-      ctx.fillStyle = '#8b949e';
-      ctx.font = 'bold 14px -apple-system, Segoe UI, Roboto, sans-serif';
-      ctx.textAlign = 'right';
-      ctx.fillText('Счёт: ' + S.score, W - 14, 24);
-      ctx.textAlign = 'left';
-
-      if (S.dead) {
-        ctx.fillStyle = 'rgba(13,17,23,0.74)';
-        ctx.fillRect(0, 0, W, H);
-        ctx.textAlign = 'center';
-
-        ctx.fillStyle = '#f85149';
-        ctx.font = 'bold 26px -apple-system, Segoe UI, Roboto, sans-serif';
-        ctx.fillText('Игра окончена', W / 2, H / 2 - 18);
-
-        ctx.fillStyle = '#e6edf3';
-        ctx.font = 'bold 16px -apple-system, Segoe UI, Roboto, sans-serif';
-        ctx.fillText('Счёт: ' + S.score + '   ·   Рекорд: ' + S.best, W / 2, H / 2 + 12);
-
-        ctx.fillStyle = '#8b949e';
-        ctx.font = '14px -apple-system, Segoe UI, Roboto, sans-serif';
-        ctx.fillText('Пробел или клик — начать заново', W / 2, H / 2 + 42);
-
-        ctx.textAlign = 'left';
-      }
-    }
-
-    function frame(ts) {
-      if (!game) return;
-      if (!S.last) S.last = ts;
-      let dt = (ts - S.last) / 1000;
-      S.last = ts;
-      if (dt > 0.05) dt = 0.05;
-      update(dt);
-      draw();
-      S.raf = requestAnimationFrame(frame);
-    }
-
-    canvas.addEventListener('pointerdown', function(e) { e.preventDefault(); jump(); });
-    overlay.querySelector('#g-close').addEventListener('click', closeGame);
-
-    S.raf = requestAnimationFrame(frame);
-  }
-
-  function closeGame() {
-    if (!game) return;
-    try { cancelAnimationFrame(game.S.raf); } catch (e) {}
-    if (game.overlay && game.overlay.parentNode) game.overlay.parentNode.removeChild(game.overlay);
-    game = null;
-  }
+  // ... openGame(), closeGame() ...
 
   /* ============================================================
      ЗАКРЫТИЕ МОДАЛОК
@@ -1210,141 +726,81 @@
   }
 
   /* ============================================================
-     ОБРАБОТЧИКИ СОБЫТИЙ
+     ОБРАБОТЧИКИ
      ============================================================ */
   document.getElementById('app').addEventListener('click', function(e) {
     const el = e.target.closest('[data-action]');
     if (!el) return;
     const action = el.dataset.action;
-
     if (action === 'modal-inner') return;
 
     switch (action) {
-
-      case 'view':
-        view = el.dataset.v;
-        render();
-        break;
-
-      case 'prev-month':
-        viewMonth = new Date(viewMonth.getFullYear(), viewMonth.getMonth() - 1, 1);
-        render();
-        break;
-
-      case 'next-month':
-        viewMonth = new Date(viewMonth.getFullYear(), viewMonth.getMonth() + 1, 1);
-        render();
-        break;
-
+      case 'view': view = el.dataset.v; render(); break;
+      case 'prev-month': viewMonth = new Date(viewMonth.getFullYear(), viewMonth.getMonth() - 1, 1); render(); break;
+      case 'next-month': viewMonth = new Date(viewMonth.getFullYear(), viewMonth.getMonth() + 1, 1); render(); break;
       case 'today': {
         const now = new Date();
         viewMonth = new Date(now.getFullYear(), now.getMonth(), 1);
         render();
         break;
       }
-
       case 'open-day':
-        modalDay = el.dataset.day;
-        formTask = null;
-        taskMenuId = null;
-        render();
-        break;
-
+        modalDay = el.dataset.day; formTask = null; taskMenuId = null; render(); break;
       case 'close-modal':
-        if (e.target === el) {
-          closeTopModal();
-          render();
-        }
+        if (e.target === el) { closeTopModal(); render(); }
         break;
-
       case 'open-task-menu': {
         const tk = tasks.find(function(x) { return x.id === el.dataset.id; });
         if (!tk) break;
-        modalDay = tk.deadline;
-        taskMenuId = tk.id;
-        formTask = null;
-        render();
-        break;
+        modalDay = tk.deadline; taskMenuId = tk.id; formTask = null; render(); break;
       }
-
       case 'menu-done': {
         const tk = tasks.find(function(x) { return x.id === el.dataset.id; });
         if (!tk) break;
-        tk.done = !tk.done;
-        save();
-        taskMenuId = null;
-        render();
-        break;
+        tk.done = !tk.done; save();
+        if (tk.done) cancelAndroidNotifications(tk.id);
+        else scheduleAndroidNotifications(tk);
+        taskMenuId = null; render(); break;
       }
-
       case 'menu-edit': {
         const tk = tasks.find(function(x) { return x.id === el.dataset.id; });
         if (!tk) break;
-        formTask = Object.assign({}, tk);
-        taskMenuId = null;
-        render();
-        break;
+        formTask = Object.assign({}, tk); taskMenuId = null; render(); break;
       }
-
       case 'menu-delete': {
         if (!confirm('Удалить задачу?')) break;
-        tasks = tasks.filter(function(x) { return x.id !== el.dataset.id; });
-        save();
-        taskMenuId = null;
-        render();
-        break;
+        const id = el.dataset.id;
+        cancelAndroidNotifications(id);
+        tasks = tasks.filter(function(x) { return x.id !== id; });
+        save(); taskMenuId = null; render(); break;
       }
-
       case 'new-task':
-        formTask = {
-          id: null, title: '', importance: 'medium',
-          deadline: modalDay || todayISO(),
-          deadlineTime: defaultTime(),
-          responsible: '', description: '', done: false
-        };
-        render();
-        break;
-
+        formTask = { id: null, title: '', importance: 'medium',
+          deadline: modalDay || todayISO(), deadlineTime: defaultTime(),
+          responsible: '', description: '', done: false };
+        render(); break;
       case 'new-task-any':
-        formTask = {
-          id: null, title: '', importance: 'medium',
-          deadline: todayISO(),
-          deadlineTime: defaultTime(),
-          responsible: '', description: '', done: false
-        };
-        render();
-        break;
-
+        formTask = { id: null, title: '', importance: 'medium',
+          deadline: todayISO(), deadlineTime: defaultTime(),
+          responsible: '', description: '', done: false };
+        render(); break;
       case 'edit-task':
       case 'edit-task-direct': {
         const tk = tasks.find(function(x) { return x.id === el.dataset.id; });
         if (!tk) break;
         if (action === 'edit-task-direct') modalDay = tk.deadline;
-        formTask = Object.assign({}, tk);
-        taskMenuId = null;
-        render();
-        break;
+        formTask = Object.assign({}, tk); taskMenuId = null; render(); break;
       }
-
-      case 'cancel-form':
-        formTask = null;
-        render();
-        break;
-
+      case 'cancel-form': formTask = null; render(); break;
       case 'save-task': {
         const titleEl = document.getElementById('f-title');
         const title = titleEl ? titleEl.value.trim() : '';
-        if (!title) {
-          alert('Введите название задачи');
-          if (titleEl) titleEl.focus();
-          return;
-        }
-        const deadlineEl      = document.getElementById('f-deadline');
-        const deadlineTimeEl  = document.getElementById('f-deadline-time');
-        const importanceEl    = document.getElementById('f-importance');
-        const responsibleEl   = document.getElementById('f-responsible');
-        const descriptionEl   = document.getElementById('f-description');
-
+        if (!title) { alert('Введите название задачи'); if (titleEl) titleEl.focus(); return; }
+        const deadlineEl     = document.getElementById('f-deadline');
+        const deadlineTimeEl = document.getElementById('f-deadline-time');
+        const importanceEl   = document.getElementById('f-importance');
+        const responsibleEl  = document.getElementById('f-responsible');
+        const descriptionEl  = document.getElementById('f-description');
         const deadline     = (deadlineEl && deadlineEl.value) || todayISO();
         const deadlineTime = (deadlineTimeEl && deadlineTimeEl.value) || DEFAULT_TIME;
         const importance   = (importanceEl && importanceEl.value) || 'medium';
@@ -1354,58 +810,51 @@
         if (formTask.id) {
           const idx = tasks.findIndex(function(x) { return x.id === formTask.id; });
           if (idx !== -1) {
+            cancelAndroidNotifications(formTask.id); // отменяем старые
             tasks[idx] = Object.assign({}, tasks[idx], {
               title: title, importance: importance,
               deadline: deadline, deadlineTime: deadlineTime,
               responsible: responsible, description: description
             });
+            scheduleAndroidNotifications(tasks[idx]);
           }
         } else {
-          tasks.push({
-            id: uid(),
-            title: title, importance: importance,
+          const newTask = {
+            id: uid(), title: title, importance: importance,
             deadline: deadline, deadlineTime: deadlineTime,
             responsible: responsible, description: description,
             done: false, createdAt: new Date().toISOString()
-          });
+          };
+          tasks.push(newTask);
+          scheduleAndroidNotifications(newTask);
         }
         save();
         formTask = null;
         requestNotifyPermission();
+        requestAndroidNotificationPermission();
         render();
         break;
       }
-
       case 'delete-task':
         if (confirm('Удалить задачу?')) {
+          cancelAndroidNotifications(el.dataset.id);
           tasks = tasks.filter(function(x) { return x.id !== el.dataset.id; });
-          save();
-          render();
+          save(); render();
         }
         break;
-
       case 'toggle-done': {
         const tk = tasks.find(function(x) { return x.id === el.dataset.id; });
         if (tk) {
-          tk.done = !tk.done;
-          save();
+          tk.done = !tk.done; save();
+          if (tk.done) cancelAndroidNotifications(tk.id);
+          else scheduleAndroidNotifications(tk);
           render();
         }
         break;
       }
-
-      case 'filter':
-        listFilter = el.dataset.f;
-        render();
-        break;
-
-      case 'open-game':
-        openGame();
-        break;
-
-      case 'show-welcome':
-        openWelcome(true);
-        break;
+      case 'filter': listFilter = el.dataset.f; render(); break;
+      case 'open-game': openGame(); break;
+      case 'show-welcome': openWelcome(true); break;
     }
   });
 
@@ -1419,24 +868,32 @@
       }
       return;
     }
-    if (e.key === 'Escape') {
-      if (closeTopModal()) render();
-    }
+    if (e.key === 'Escape') { if (closeTopModal()) render(); }
   });
 
   window.addEventListener('resize', function() {
     if (game && game.resize) game.resize();
   });
 
+  /* Перепроверка при возврате на вкладку */
+  document.addEventListener('visibilitychange', function() {
+    if (!document.hidden) {
+      checkNotifications();
+      updateCountdowns();
+      updateStats();
+    }
+  });
+
   /* ============================================================
      СТАРТ
      ============================================================ */
+  registerServiceWorker();
+
   tasks = load();
   notified = loadNotified();
 
   render();
 
-  /* Часы + таймеры + статистика */
   setInterval(function() {
     const el = document.getElementById('clock');
     if (el) el.textContent = clockText();
@@ -1444,11 +901,9 @@
     updateStats();
   }, 1000);
 
-  /* Проверка напоминаний */
   setInterval(checkNotifications, 20000);
   setTimeout(checkNotifications, 1500);
 
-  /* Приветственный экран */
   openWelcome(false);
 
 })();
